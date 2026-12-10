@@ -30,7 +30,7 @@ if (values.help) {
 
     Options:
         -V, --version        output the version number
-        -f, --format <type>  output format (default: stylish)
+        -f, --format <type>  output format: stylish or plain (default: stylish)
         -h, --help           display help for command
     `);
 }

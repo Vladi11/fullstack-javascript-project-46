@@ -8,13 +8,31 @@ const expected = readFileSync(resolve(fixturesDir, 'stylish.txt'), 'utf8')
     .replace(/\r\n/g, '\n')
     .trimEnd();
 
-test.each([
+const inputFiles = [
     ['JSON', 'nested1.json', 'nested2.json'],
     ['YAML', 'nested1.yaml', 'nested2.yaml'],
-])('compares nested %s files in stylish format', (_format, firstFile, secondFile) => {
-    const firstPath = resolve(fixturesDir, firstFile);
-    const secondPath = resolve(fixturesDir, secondFile);
+];
 
-    expect(genDiff(firstPath, secondPath)).toBe(expected);
-    expect(genDiff(firstPath, secondPath, 'stylish')).toBe(expected);
-});
+test.each(inputFiles)(
+    'compares nested %s files in stylish format',
+    (_format, firstFile, secondFile) => {
+        const firstPath = resolve(fixturesDir, firstFile);
+        const secondPath = resolve(fixturesDir, secondFile);
+
+        expect(genDiff(firstPath, secondPath)).toBe(expected);
+        expect(genDiff(firstPath, secondPath, 'stylish')).toBe(expected);
+    },
+);
+
+test.each(inputFiles)(
+    'compares nested %s files in plain format',
+    (_format, firstFile, secondFile) => {
+        const firstPath = resolve(fixturesDir, firstFile);
+        const secondPath = resolve(fixturesDir, secondFile);
+        const expectedPlain = readFileSync(resolve(fixturesDir, 'plain.txt'), 'utf8')
+            .replace(/\r\n/g, '\n')
+            .trimEnd();
+
+        expect(genDiff(firstPath, secondPath, 'plain')).toBe(expectedPlain);
+    },
+);

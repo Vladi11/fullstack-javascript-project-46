@@ -59,6 +59,10 @@
 
 [![Демонстрация работы gendiff JSON и YAML (nested)](./docs/assets/gendiff-nested-demo.svg)](https://asciinema.org/a/1276178)
 
+### Вывод различий в формате plain
+
+[![Демонстрация работы gendiff в формате plain](./docs/assets/gendiff-format-demo.svg)](https://asciinema.org/a/1276179)
+
 ---
 
 <details>
