@@ -9,7 +9,7 @@ const getFileData = (filePath) => {
     const data = parse(text, extname(absolutePath));
 
     return data;
-}
+};
 
 const genDiff = (filePath1, filePath2) => {
     const data1 = getFileData(filePath1);
@@ -31,10 +31,7 @@ const genDiff = (filePath1, filePath2) => {
             return [`    ${key}: ${data1[key]}`];
         }
 
-        return [
-            `  - ${key}: ${data1[key]}`,
-            `  + ${key}: ${data2[key]}`,
-        ];
+        return [`  - ${key}: ${data1[key]}`, `  + ${key}: ${data2[key]}`];
     });
 
     return ['{', ...lines, '}'].join('\n');

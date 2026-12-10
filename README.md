@@ -1,5 +1,6 @@
 # Вычислитель отличий (JS)
 
+[![CI](https://github.com/Vladi11/fullstack-javascript-project-46/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Vladi11/fullstack-javascript-project-46/actions/workflows/ci.yml)
 [![hexlet-check](https://github.com/Vladi11/fullstack-javascript-project-46/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Vladi11/fullstack-javascript-project-46/actions)
 
 Узнаете, как создавать cli приложения, парсить и форматировать данные в json, yaml. Научитесь проектировать архитектуру приложений. А также писать unit-тесты.
