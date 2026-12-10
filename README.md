@@ -63,6 +63,10 @@
 
 [![Демонстрация работы gendiff в формате plain](./docs/assets/gendiff-format-demo.svg)](https://asciinema.org/a/1276179)
 
+### Вывод различий в формате JSON
+
+[![Демонстрация работы gendiff в формате JSON](./docs/assets/gendiff-format-json-demo.svg)](https://asciinema.org/a/1276181)
+
 ---
 
 <details>

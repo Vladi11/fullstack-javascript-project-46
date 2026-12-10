@@ -36,3 +36,16 @@ test.each(inputFiles)(
         expect(genDiff(firstPath, secondPath, 'plain')).toBe(expectedPlain);
     },
 );
+
+test.each(inputFiles)(
+    'compares nested %s files in json format',
+    (_format, firstFile, secondFile) => {
+        const firstPath = resolve(fixturesDir, firstFile);
+        const secondPath = resolve(fixturesDir, secondFile);
+        const expectedJson = JSON.parse(
+            readFileSync(resolve(fixturesDir, 'expected-diff.json'), 'utf8'),
+        );
+
+        expect(JSON.parse(genDiff(firstPath, secondPath, 'json'))).toEqual(expectedJson);
+    },
+);
