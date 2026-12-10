@@ -18,6 +18,7 @@
     "node": true
   },
   "ignorePatterns": [
+    "**/node_modules/**",
     "coverage/**"
   ]
 }
