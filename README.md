@@ -47,9 +47,17 @@
 
 ## Использование
 
+### Сравнение плоских JSON-файлов
+
 [![Демонстрация работы gendiff JSON](./docs/assets/gendiff-json-demo.svg)](https://asciinema.org/a/1276171)
 
+### Сравнение плоских YAML-файлов
+
 [![Демонстрация работы gendiff YAML](./docs/assets/gendiff-yaml-demo.svg)](https://asciinema.org/a/1276172)
+
+### Сравнение вложенных JSON- и YAML-файлов
+
+[![Демонстрация работы gendiff JSON и YAML (nested)](./docs/assets/gendiff-nested-demo.svg)](https://asciinema.org/a/1276178)
 
 ---
 

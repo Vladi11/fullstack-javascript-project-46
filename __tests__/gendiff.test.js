@@ -3,26 +3,18 @@ import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
 import genDiff from '../src/gendiff.js';
 
-test('compares two flat JSON files', () => {
-    const fixturesDir = resolve(import.meta.dirname, '../__fixtures__');
-    const filePath1 = resolve(fixturesDir, 'file1.json');
-    const filePath2 = resolve(fixturesDir, 'file2.json');
-    const expected = readFileSync(resolve(fixturesDir, 'expected.txt'), 'utf8').replace(
-        /\r\n/g,
-        '\n',
-    );
+const fixturesDir = resolve(import.meta.dirname, '../__fixtures__');
+const expected = readFileSync(resolve(fixturesDir, 'stylish.txt'), 'utf8')
+    .replace(/\r\n/g, '\n')
+    .trimEnd();
 
-    expect(genDiff(filePath1, filePath2)).toBe(expected);
-});
+test.each([
+    ['JSON', 'nested1.json', 'nested2.json'],
+    ['YAML', 'nested1.yaml', 'nested2.yaml'],
+])('compares nested %s files in stylish format', (_format, firstFile, secondFile) => {
+    const firstPath = resolve(fixturesDir, firstFile);
+    const secondPath = resolve(fixturesDir, secondFile);
 
-test('compares two flat YAML files', () => {
-    const fixturesDir = resolve(import.meta.dirname, '../__fixtures__');
-    const filePath1 = resolve(fixturesDir, 'file1.yaml');
-    const filePath2 = resolve(fixturesDir, 'file2.yaml');
-    const expected = readFileSync(resolve(fixturesDir, 'expected.txt'), 'utf8').replace(
-        /\r\n/g,
-        '\n',
-    );
-
-    expect(genDiff(filePath1, filePath2)).toBe(expected);
+    expect(genDiff(firstPath, secondPath)).toBe(expected);
+    expect(genDiff(firstPath, secondPath, 'stylish')).toBe(expected);
 });
