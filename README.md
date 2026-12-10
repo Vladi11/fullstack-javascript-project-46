@@ -12,18 +12,44 @@
 
 - JavaScript
 
+## Минимальные системные требования
+
+- **Node.js** — версия 24.x или выше. В CI используется Node.js 26.x.
+- **npm** — версия, поставляемая с выбранной версией Node.js.
+- **Git** — для клонирования репозитория.
+- **GNU Make** — для команд `make install` и `make link` из инструкции ниже.
+
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+1. Клонируйте репозиторий на локальный компьютер:
 
-```bash
-git clone https://github.com/Vladi11/fullstack-javascript-project-46.git
-cd fullstack-javascript-project-46
-```
+   ```shell
+   git clone https://github.com/Vladi11/fullstack-javascript-project-46.git
+   ```
+
+2. Перейдите в директорию проекта:
+
+   ```shell
+   cd fullstack-javascript-project-46
+   ```
+
+3. Установите зависимости проекта:
+
+   ```shell
+   make install
+   ```
+
+4. Выполните глобальную линковку пакета, чтобы запускать `gendiff` из любой директории:
+
+   ```shell
+   make link
+   ```
 
 ## Использование
 
-[![Демонстрация работы gendiff](./docs/assets/gendiff-demo.svg)](https://asciinema.org/a/1276149)
+[![Демонстрация работы gendiff JSON](./docs/assets/gendiff-json-demo.svg)](https://asciinema.org/a/1276171)
+
+[![Демонстрация работы gendiff YAML](./docs/assets/gendiff-yaml-demo.svg)](https://asciinema.org/a/1276172)
 
 ---
 
