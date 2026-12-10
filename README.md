@@ -22,7 +22,7 @@ cd fullstack-javascript-project-46
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+[![Демонстрация работы gendiff](./docs/assets/gendiff-demo.svg)](https://asciinema.org/a/1276149)
 
 ---
 
