@@ -1,0 +1,26 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "Hexlet проект: Вычислитель отличий (JS)",
+  "homepage": "https://github.com/Vladi11/fullstack-javascript-project-46#readme",
+  "bugs": {
+    "url": "https://github.com/Vladi11/fullstack-javascript-project-46/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vladi11/fullstack-javascript-project-46.git"
+  },
+  "license": "ISC",
+  "author": "Vladislav Titarenko",
+  "type": "module",
+  "main": "src/gendiff.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": {
+    "gendiff": "bin/gendiff.js"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1"
+  }
+}
