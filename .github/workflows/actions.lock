@@ -22,6 +22,6 @@ dependencies:
         repo_id: 189476904
     'hexlet/project-action@release':
         ref: 'release'
-        commit: 'sha1-4b74ea01992f955a39c512d7afbc75310f4c37d3'
+        commit: 'sha1-c6bdc46938fb7a9c1db4edea08a82ba7445685f4'
         owner_id: 2685047
         repo_id: 292779472
