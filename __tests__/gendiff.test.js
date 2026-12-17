@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { expect, test } from 'vitest';
 import genDiff from '../src/gendiff.js';
@@ -12,6 +13,39 @@ const inputFiles = [
     ['JSON', 'nested1.json', 'nested2.json'],
     ['YAML', 'nested1.yaml', 'nested2.yaml'],
 ];
+
+test('reports a missing input file', () => {
+    const missing = resolve(fixturesDir, 'missing.json');
+    const second = resolve(fixturesDir, 'nested2.json');
+
+    expect(() => genDiff(missing, second)).toThrow(/ENOENT/);
+});
+
+test('rejects an unsupported input file extension', () => {
+    const first = resolve(fixturesDir, 'plain.txt');
+    const second = resolve(fixturesDir, 'nested2.json');
+
+    expect(() => genDiff(first, second)).toThrow('Unsupported file extension: .txt');
+});
+
+test('rejects an unsupported output format', () => {
+    const first = resolve(fixturesDir, 'nested1.json');
+    const second = resolve(fixturesDir, 'nested2.json');
+
+    expect(() => genDiff(first, second, 'xml')).toThrow('Unsupported format: xml');
+});
+
+test.each([[], ['file.json'], ['a', 'b', 'c']])(
+    'CLI rejects an incorrect number of paths (case %#)',
+    (...args) => {
+        const cli = resolve(import.meta.dirname, '../bin/gendiff.js');
+        const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+
+        expect(result.status).toBe(1);
+        expect(result.stderr).toContain('Usage: gendiff');
+        expect(result.stdout).toBe('');
+    },
+);
 
 test.each(inputFiles)(
     'compares nested %s files in stylish format',
